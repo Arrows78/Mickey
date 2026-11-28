@@ -28,19 +28,19 @@
 
 ### 🎯 Cursor effects
 
-- **Spotlight**: dims the screen under the pointer except a circle, a horizontal band or a vertical band around it. It can stay on, appear only while a modifier is held (**Hold a Key to Show**), or switch itself off once the pointer moves away (**Turn Off When Moving**).
-- **Ring**: a ring that follows the pointer, with size, thickness, color, neon glow and an optional pulse animation.
-- **Click feedback**: seven effects (single ring, ripple, ring burst, color flash, particle burst, glow pulse, scale bounce) on mouse clicks, on a lone tap of a modifier key, or on demand with a hotkey.
-- **Click sounds**: a built-in click or any audio file you choose, at the volume you set.
+- **Spotlight**: dims the screen except a circle or a horizontal or vertical band around the pointer; always on, only while a modifier is held, or until the pointer moves.
+- **Ring**: follows the pointer, with size, thickness, color, neon glow and an optional pulse.
+- **Click feedback**: seven effects (single ring, ripple, ring burst, color flash, particle burst, glow pulse, scale bounce) on clicks, on a lone modifier tap or on demand.
+- **Click sounds**: a built-in click or any audio file, at the volume you set.
 - **Trail**: solid, dots, dashed, particles, glow, stars or hearts, with length, width, opacity, color and fade speed.
-- **Shake to locate**: shake the mouse and a large pointer flashes then shrinks back onto the real one (or a ring closes in on it).
-- A master switch turns everything on or off: cursor effects, drawing, presenter tools and recording. Switching any of them on while Mickey is off turns Mickey on for you, so no toggle is ever dead.
+- **Shake to locate**: shake the mouse and a large pointer flashes, then shrinks back onto the real one (or a ring closes in on it).
+- A master switch turns everything on or off; switching any feature on while Mickey is off turns Mickey on, so no toggle is ever dead.
 
 ### ✏️ Annotations
 
 - Draw on top of everything: freehand, arrow, rectangle, circle, line, highlighter, text and numbered callouts.
-- Toggle drawing mode with a hotkey or the menu bar. Nothing else starts it: no held key, and nothing draws while Mickey is off.
-- A floating toolbar offers tools, colors, stroke width, undo, redo, copy as an image and clear; single-letter shortcuts (F, A, R, C, L, H, T, N), ⌘Z, ⇧⌘Z, ⌘⌫ and Esc work while drawing.
+- Toggle drawing mode with a hotkey or the menu bar only; nothing draws while Mickey is off.
+- A floating toolbar offers tools, colors, stroke width, undo, redo, copy as an image and clear. Shortcuts while drawing: F, A, R, C, L, H, T, N for the tools, ⌘Z, ⇧⌘Z, ⌘⌫, Esc.
 - Optional auto-fade and clear-on-exit.
 
 ### 🎬 Presenter tools
@@ -53,18 +53,16 @@
 | 🪟 **Focus** | Dims everything except the frontmost window, following you as you switch apps. | — |
 | 📷 **Camera bubble** | Your webcam in a draggable circle or rounded square, mirrored if you like. | Camera |
 | 💬 **Captions** | Live subtitles of what you say, recognised on your Mac when the language supports it. | Microphone, Speech Recognition |
-| ⏺️ **Recorder** | Records the screen under the pointer (or a region you drag), effects and annotations included, to `~/Movies/Mickey` after a countdown; quality (up to 4K) and frame rate (30 or 60) are adjustable, and it can be paused and resumed. | Screen Recording |
+| ⏺️ **Recorder** | Records the screen under the pointer or a region, effects and annotations included, to `~/Movies/Mickey`; up to 4K at 30 or 60 fps, with a countdown and pause/resume. | Screen Recording |
 
 ### 🧰 Everyday use
 
-- **Menu-bar popover** with the master switch, the toggles you choose, each toggle's shortcut, presets, recording and drawing.
-- **Presets**: *Presentation*, *Tutorial Video* and *Discreet* switch several effects at once while keeping your colors and sizes.
-- **Automatic mode** applies a preset while Zoom, Teams, FaceTime, Keynote, PowerPoint, QuickTime Player, OBS, Loom, Webex or Discord runs, then restores your settings; each app can have its own preset, and the preset is never saved as your own settings.
-- **Global hotkeys** for every action, with sensible defaults, a per-action restore button, *Reset to Defaults* and *Clear All*.
-- **Conflict checks**: shortcuts already used by macOS or by another action are refused; your own app shortcuts and widely used app shortcuts get a warning.
+- **Menu-bar popover**: master switch, your chosen toggles with their shortcuts, presets, recording and drawing.
+- **Presets**: *Presentation*, *Tutorial video* and *Discreet* switch several effects at once, keeping your colors and sizes.
+- **Automatic mode** applies a preset while Zoom, Teams, FaceTime, Keynote, PowerPoint, QuickTime Player, OBS, Loom, Webex or Discord runs, then restores your settings; each app can have its own preset.
+- **Global hotkeys** for every action, with defaults, per-action restore, *Reset to defaults* and *Clear all*; shortcuts used by macOS or another action are refused, widely used app shortcuts get a warning.
 - Launch at login, menu bar and/or Dock icon, adjustable update rate, searchable help, first-launch onboarding.
-- **Languages**: English and French, following macOS; more can be added ([`docs/LOCALIZATION.md`](docs/LOCALIZATION.md)).
-- **Accessibility**: honors *Reduce Motion*; controls are labelled for VoiceOver.
+- **Languages**: English and French, following macOS ([`docs/LOCALIZATION.md`](docs/LOCALIZATION.md)). **Accessibility**: honors *Reduce Motion*, VoiceOver labels.
 - **Backup**: export your settings to a JSON file and import them on another Mac.
 
 ## ⌨️ Default shortcuts
@@ -96,7 +94,7 @@ Cursor effects, annotations and Focus need **no permission**: the pointer and mo
 | Camera | Camera bubble | Show the webcam. |
 | Microphone, Speech Recognition | Captions | Hear and transcribe your voice. |
 
-The app is sandboxed with only these entitlements: user-selected read-only files (custom click sound), Movies folder (recordings), camera and audio input. It has **no network entitlement**.
+The app is sandboxed with only these entitlements: user-selected files and app-scoped bookmarks (custom click sound, settings export and import), Movies folder (recordings), camera and audio input. It has **no network entitlement**.
 
 ## 🧱 Technology stack
 
@@ -135,17 +133,6 @@ flowchart LR
 
 More detail in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md), [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) and [`docs/PRODUCT_SPEC.md`](docs/PRODUCT_SPEC.md).
 
-## 📦 Prerequisites
-
-- macOS 14 Sonoma or later;
-- [Xcode](https://developer.apple.com/xcode/) 26 or later (Swift 6.2 toolchain);
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen) to generate the Xcode project.
-
-```bash
-xcodebuild -version
-brew install xcodegen
-```
-
 ## 🚀 Installation
 
 ### Homebrew
@@ -154,7 +141,7 @@ brew install xcodegen
 brew install arrows78/mickey/mickey
 ```
 
-Use the full name: Homebrew 7 only loads casks from third-party taps you trust, and naming the tap in the command trusts that cask. If you ran `brew tap arrows78/mickey` first, run `brew trust --tap arrows78/mickey` before installing. Update with `brew upgrade --cask mickey`. The same Gatekeeper warning applies as for the download below.
+Use the full name: Homebrew 7 only loads casks from third-party taps you trust, and naming the tap in the command trusts that cask. If you ran `brew tap arrows78/mickey` first, run `brew trust --tap arrows78/mickey` before installing. Update with `brew upgrade --cask mickey`. The Gatekeeper warning below applies too.
 
 ### Download
 
@@ -165,24 +152,17 @@ Grab `Mickey-<version>.zip` from the [latest release](https://github.com/Arrows7
 
 ### Build from source
 
-#### 1. Clone the repository
+Requires macOS 14 Sonoma or later, [Xcode](https://developer.apple.com/xcode/) 26 or later (Swift 6.2 toolchain) and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
 
 ```bash
+xcodebuild -version
+brew install xcodegen
 git clone git@github.com:Arrows78/Mickey.git
 cd Mickey
-```
-
-#### 2. Generate the Xcode project
-
-```bash
 xcodegen generate
 ```
 
-`Mickey.xcodeproj` is generated from [`project.yml`](project.yml) and is not committed.
-
-#### 3. Build and run
-
-Open `Mickey.xcodeproj` in Xcode and run the **Mickey** scheme, or build from the command line:
+`Mickey.xcodeproj` is generated from [`project.yml`](project.yml) and is not committed. Open it in Xcode and run the **Mickey** scheme, or build from the command line:
 
 ```bash
 xcodebuild -project Mickey.xcodeproj -scheme Mickey -configuration Release -derivedDataPath build/DerivedData build
@@ -190,7 +170,7 @@ ditto build/DerivedData/Build/Products/Release/Mickey.app /Applications/Mickey.a
 open /Applications/Mickey.app
 ```
 
-Or build and install into `/Applications` in one go (quits the running copy and relaunches; `--no-launch` to skip the relaunch, `--no-build` to reuse the last build):
+Or build and install into `/Applications` in one go (quits the running copy and relaunches; `--no-launch` skips the relaunch, `--no-build` reuses the last build):
 
 ```bash
 ./install.sh
@@ -204,27 +184,29 @@ Or build and install into `/Applications` in one go (quits the running copy and 
 
 ## 🛠️ Scripts
 
+<details>
+<summary>Commands and helper scripts</summary>
+
 | Command | Description |
 | --- | --- |
-| `./scripts/ci.sh` | Runs the package tests, the localization check, regenerates the project and builds the app — the same checks to run before a commit. |
+| `./scripts/ci.sh` | Runs the package tests, the localization check, regenerates the project and builds the app: the checks to run before a commit. |
 | `swift test --package-path Packages/MickeyKit` | Runs the unit tests only. |
 | `swift scripts/make_app_icon.swift` | Redraws the app icon set from code. |
 | `python3 scripts/make_click_sound.py` | Synthesises the default click sound (`App/Resources/click.wav`). |
 | `python3 scripts/l10n.py sync` / `check` | Regenerates the English reference table / verifies every language ([`docs/LOCALIZATION.md`](docs/LOCALIZATION.md)). |
-| `./install.sh` | Builds, installs into `/Applications` and relaunches. Re-signs the copy with `scripts/sign_local.sh` when that script and its identity are there. |
+| `./install.sh` | Builds, installs into `/Applications` and relaunches. Re-signs the copy with the *Mickey Local Signing* identity when it exists. |
 | `scripts/run_dev.sh` | Builds and launches an isolated copy (own bundle identifier, settings and permissions), so testing never touches the installed app's data. |
-| `python3 scripts/release.py prepare` | Next version, version bump and changelog from the commit messages ([`docs/RELEASING.md`](docs/RELEASING.md)). |
+| `python3 scripts/release.py prepare` | Next version, version bump and changelog from the commit messages. |
 | `scripts/render_cask.sh VERSION SHA256` | Prints the Homebrew cask of a release (used by the Release workflow). |
 
-To publish a release (details in [`docs/RELEASING.md`](docs/RELEASING.md)):
+</details>
 
-1. `python3 scripts/release.py prepare`: picks the next version from the commit messages (Conventional Commits), bumps `project.yml` and `App/Info.plist`, and rewrites `CHANGELOG.md`. Add `--dry-run` to preview it.
-2. Commit it (`chore(release): X.Y.Z`) and push the matching tag: `git tag vX.Y.Z && git push origin main vX.Y.Z`. The [Release workflow](.github/workflows/release.yml) checks the version and the changelog, runs the tests and the localization check, builds a universal app, attaches the zip to a new GitHub release (`0.x` versions are marked as pre-releases) and updates the Homebrew tap.
-3. The release notes are the changelog section of the version, or `docs/releases/<version>.md` if you wrote one.
-
-The tap is the `Arrows78/homebrew-mickey` repository. The workflow updates it when the `HOMEBREW_TAP_MICKEY_TOKEN` secret holds a fine-grained token with *Contents: read and write* on that repository; without it the release is still published and the tap is left alone. The cask template is `packaging/homebrew/mickey.rb.in`.
+To publish a release, or set up the Homebrew tap token, see [`docs/RELEASING.md`](docs/RELEASING.md).
 
 ## 📂 Project structure
+
+<details>
+<summary>Repository layout</summary>
 
 ```text
 Mickey/
@@ -249,6 +231,8 @@ Mickey/
 ├── scripts/                     # CI, localization, release and asset tools
 └── docs/                        # Product spec, architecture, data model, system API map, localization, release notes
 ```
+
+</details>
 
 ## 💾 Local data
 

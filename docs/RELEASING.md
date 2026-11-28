@@ -34,6 +34,13 @@ git tag v0.3.0 && git push origin main v0.3.0
 - The release notes are `docs/releases/<version>.md` when that file exists (use it for a hand-written text), and the
   changelog section of the version otherwise.
 
+### Homebrew tap
+
+The tap is the `Arrows78/homebrew-mickey` repository and the cask template is `packaging/homebrew/mickey.rb.in`. The release
+workflow updates the tap when the `HOMEBREW_TAP_MICKEY_TOKEN` secret holds a fine-grained token with *Contents: read and write*
+on that repository; without it the release is still published and the tap is left alone. `0.x` versions are marked as
+pre-releases on GitHub.
+
 ### One click, from GitHub
 
 **Actions › Prepare release › Run workflow** (on `main`) does all of the above on GitHub: it checks the commit messages, runs
