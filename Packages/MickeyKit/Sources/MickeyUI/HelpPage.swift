@@ -102,7 +102,7 @@ struct HelpPage: View {
 
     var body: some View {
         let results = HelpContent.search(model.helpQuery)
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Help", subtitle: "How Mickey works, and fixes for common problems.")
             HStack {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
@@ -113,12 +113,12 @@ struct HelpPage: View {
                 }
             }
             .padding(8)
-            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 8))
+            .background(.background.secondary, in: RoundedRectangle(cornerRadius: Design.Radius.row))
             .background(Button("") { searchFocused = true }.keyboardShortcut("f", modifiers: .command).hidden())
 
             if model.helpQuery.isEmpty { jumpRow }
             if results.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Design.Space.xs) {
                     Text("No matches for “\(model.helpQuery)”").font(.headline)
                     Text("Try a feature name: spotlight, ring, trail, clicks, hotkey…").foregroundStyle(.secondary)
                 }
@@ -126,7 +126,7 @@ struct HelpPage: View {
             ForEach(Array(Dictionary(grouping: results, by: \.group).sorted { order($0.key) < order($1.key) }), id: \.key) { group, items in
                 FeatureCard(title: group, symbol: "book") {
                     ForEach(items) { entry in
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: Design.Space.xs) {
                             Text(tr(entry.title)).font(.subheadline.bold())
                             Text(tr(entry.body)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             if let section = entry.section {
@@ -142,9 +142,9 @@ struct HelpPage: View {
 
     /// Shortcuts to the settings page of each feature area.
     private var jumpRow: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Design.Space.s) {
             Text("Jump to a feature").font(.headline)
-            HStack(spacing: 8) {
+            HStack(spacing: Design.Space.s) {
                 ForEach([SettingsSection.effects, .annotations, .keystrokes, .recorder, .hotkeys, .general], id: \.self) { section in
                     Button { model.selectedSection = section } label: {
                         Label(section.title, systemImage: section.symbolName)

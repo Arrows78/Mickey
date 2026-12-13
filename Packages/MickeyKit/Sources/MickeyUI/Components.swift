@@ -52,7 +52,7 @@ struct IconTile: View {
             .font(.system(size: size * 0.5, weight: .semibold))
             .foregroundStyle(.white)
             .frame(width: size, height: size)
-            .background(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).fill(tint.gradient))
+            .background(RoundedRectangle(cornerRadius: size * Design.Radius.tileRatio, style: .continuous).fill(tint.gradient))
             .accessibilityHidden(true)
     }
 }
@@ -63,10 +63,10 @@ struct KeyCap: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 11, weight: .medium, design: .rounded))
+            .font(Design.Text.keycap)
             .foregroundStyle(.secondary)
-            .padding(.horizontal, 6).padding(.vertical, 2)
-            .background(.quaternary, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+            .padding(.horizontal, 6).padding(.vertical, Design.Space.hairline)
+            .background(.quaternary, in: RoundedRectangle(cornerRadius: Design.Radius.chip, style: .continuous))
     }
 }
 
@@ -83,9 +83,9 @@ struct FeatureCard<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Design.Space.m) {
             HStack(alignment: .firstTextBaseline) {
-                HStack(spacing: 8) {
+                HStack(spacing: Design.Space.s) {
                     IconTile(symbol: symbol, tint: section?.tint ?? .accentColor, size: 22)
                     Text(tr(title)).font(.headline)
                 }
@@ -100,16 +100,13 @@ struct FeatureCard<Content: View>: View {
                 content
             }
         }
-        .padding(16)
+        .padding(Design.Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color(nsColor: .separatorColor).opacity(0.6), lineWidth: 0.5))
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: Design.Radius.card))
+        .overlay(RoundedRectangle(cornerRadius: Design.Radius.card).strokeBorder(Design.hairline, lineWidth: Design.hairlineWidth))
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.15), value: isOn?.wrappedValue)
     }
 }
-
-/// Width of the label column of every settings row, wide enough for the longer translations.
-let settingsLabelWidth: CGFloat = 190
 
 struct SliderRow: View {
     let title: String
@@ -120,13 +117,13 @@ struct SliderRow: View {
 
     var body: some View {
         HStack {
-            Text(tr(title)).frame(width: settingsLabelWidth, alignment: .leading)
+            Text(tr(title)).frame(width: Design.labelWidth, alignment: .leading)
             Group {
                 if let step { Slider(value: $value, in: range, step: step) } else { Slider(value: $value, in: range) }
             }
             .accessibilityLabel(tr(title))
             .accessibilityValue(format(value))
-            Text(format(value)).monospacedDigit().foregroundStyle(.secondary).frame(width: 56, alignment: .trailing)
+            Text(format(value)).monospacedDigit().foregroundStyle(.secondary).frame(width: Design.valueWidth, alignment: .trailing)
         }
     }
 }
@@ -148,7 +145,7 @@ struct ColorRow: View {
 
     var body: some View {
         HStack {
-            Text(tr(title)).frame(width: settingsLabelWidth, alignment: .leading)
+            Text(tr(title)).frame(width: Design.labelWidth, alignment: .leading)
             ForEach(RGBAColor.presets, id: \.self) { preset in
                 Button { color = preset } label: {
                     Circle().fill(Color(nsColor: preset.nsColor)).frame(width: 18, height: 18)
@@ -176,7 +173,7 @@ struct PickerRow<T: Hashable, Label: View>: View {
 
     var body: some View {
         HStack {
-            Text(tr(title)).frame(width: settingsLabelWidth, alignment: .leading)
+            Text(tr(title)).frame(width: Design.labelWidth, alignment: .leading)
             Picker("", selection: $selection) {
                 ForEach(options, id: \.self) { label($0).tag($0) }
             }
@@ -221,7 +218,7 @@ struct PageHeader: View {
     let subtitle: String
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: Design.Space.m) {
             if let section { IconTile(symbol: section.symbolName, tint: section.tint, size: 38) }
             VStack(alignment: .leading, spacing: 3) {
                 Text(tr(title)).font(.largeTitle.bold())

@@ -5,7 +5,7 @@ struct AnnotationsPage: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Annotations", subtitle: "Draw arrows, shapes and freehand notes on top of everything.")
             FeatureCard(title: "Screen annotation", symbol: "pencil.tip.crop.circle",
                         subtitle: "Use the Toggle annotation mode hotkey, or Start drawing in the menu bar.",
@@ -41,7 +41,7 @@ struct HotkeysPage: View {
     @State private var confirmClear = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Shortcuts", subtitle: "Global shortcuts that work from any app. Each defaults to ⌃⌥⌘ plus a letter.")
             FeatureCard(title: "Keyboard shortcuts", symbol: "keyboard") {
                 ForEach(HotkeyAction.allCases) { action in
@@ -113,7 +113,7 @@ struct GeneralPage: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "General", subtitle: "Startup, appearance, menu bar, presets and performance.")
             FeatureCard(title: "Startup and visibility", symbol: "macwindow") {
                 ToggleRow(title: "Launch at login", detail: "Start Mickey automatically when you log in.",
@@ -145,7 +145,7 @@ struct GeneralPage: View {
                 ForEach(MenuBarGroup.allCases, id: \.self) { group in
                     Text(group.title).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                     LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)],
-                              alignment: .leading, spacing: 8) {
+                              alignment: .leading, spacing: Design.Space.s) {
                         ForEach(group.items) { item in
                             Toggle(item.title, isOn: Binding(
                                 get: { model.settings.general.menuBarItems.contains(item) },
@@ -183,7 +183,7 @@ struct BackupPage: View {
     @State private var confirmReset = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Backup", subtitle: "Save your settings, move them to another Mac, or start over.")
             FeatureCard(title: "Export and import", symbol: "square.and.arrow.up.on.square",
                         subtitle: "Save your settings to a file, or load them on another Mac. Your custom click sound stays on this Mac.") {
@@ -230,7 +230,7 @@ struct AboutPage: View {
     private let repository = "https://github.com/Arrows78/Mickey"
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "About", subtitle: "This build, and how to report a problem.")
             VStack(spacing: 10) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 72, height: 72)
@@ -254,8 +254,8 @@ struct AboutPage: View {
             }
             .padding(20)
             .frame(maxWidth: .infinity)
-            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color(nsColor: .separatorColor).opacity(0.6), lineWidth: 0.5))
+            .background(.background.secondary, in: RoundedRectangle(cornerRadius: Design.Radius.card))
+            .overlay(RoundedRectangle(cornerRadius: Design.Radius.card).strokeBorder(Design.hairline, lineWidth: Design.hairlineWidth))
         }
     }
 
@@ -269,7 +269,7 @@ struct PermissionsPage: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Permissions", subtitle: "What macOS lets Mickey do, and what each tool needs.")
             FeatureCard(title: "Permissions", symbol: "lock.shield") {
                 ForEach(Permission.allCases) { PermissionRow(model: model, permission: $0) }

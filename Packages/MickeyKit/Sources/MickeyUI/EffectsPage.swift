@@ -5,7 +5,7 @@ struct EffectsPage: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Cursor effects", subtitle: "Make the pointer easy to follow during demos and recordings.")
             masterCard
             EffectPreview(settings: model.settings)
@@ -109,7 +109,7 @@ struct EffectsPage: View {
                            isOn: model.binding(\.click.soundEnabled), help: model.tooltip(.toggleClickSound)) {
             SliderRow(title: "Volume", value: model.binding(\.click.soundVolume), range: 0...1, format: percent)
             HStack {
-                Text("Sound").frame(width: settingsLabelWidth, alignment: .leading)
+                Text("Sound").frame(width: Design.labelWidth, alignment: .leading)
                 Text(c.customSound?.displayName ?? tr("Default click")).foregroundStyle(.secondary)
                 Spacer()
                 Button("Choose sound file…") { model.chooseCustomSound() }

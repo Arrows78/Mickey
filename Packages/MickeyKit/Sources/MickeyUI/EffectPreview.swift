@@ -11,8 +11,8 @@ struct EffectPreview: View {
         FeatureCard(title: "Live preview", symbol: "eye", subtitle: "The enabled effects, on a light and a dark background.") {
             Canvas { context, size in draw(in: &context, size: size) }
                 .frame(height: height)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.separator))
+                .clipShape(RoundedRectangle(cornerRadius: Design.Radius.row))
+                .overlay(RoundedRectangle(cornerRadius: Design.Radius.row).strokeBorder(.separator))
                 .accessibilityElement()
                 .accessibilityLabel(tr("Preview of the enabled effects"))
             if !settings.spotlight.enabled && !settings.ring.enabled {

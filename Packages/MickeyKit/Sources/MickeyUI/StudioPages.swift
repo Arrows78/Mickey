@@ -35,7 +35,7 @@ struct StudioMessage: View {
                     .help("Dismiss").accessibilityLabel("Dismiss")
             }
             .padding(10)
-            .background(.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+            .background(.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: Design.Radius.row))
         }
     }
 }
@@ -44,7 +44,7 @@ struct KeystrokesPage: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Keystrokes", subtitle: "Show the shortcuts you press, so viewers can follow along.")
             FeatureCard(title: "Show keystrokes", symbol: "command.square",
                         subtitle: "Combinations appear in a bar on the screen under the pointer, then fade.",
@@ -73,7 +73,7 @@ struct ZoomPage: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Live zoom", subtitle: "Magnify the whole screen; the spot under the pointer stays where it is.")
             FeatureCard(title: "Live zoom", symbol: "plus.magnifyingglass",
                         subtitle: "Toggle it with its hotkey while presenting; move the pointer to pan.",
@@ -102,7 +102,7 @@ struct LoupePage: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Loupe", subtitle: "A magnifying glass that follows the pointer.")
             FeatureCard(title: "Loupe", symbol: "magnifyingglass.circle", isOn: model.binding(\.loupe.enabled), help: model.tooltip(.toggleLoupe)) {
                 PermissionRow(model: model, permission: .screenRecording)
@@ -121,7 +121,7 @@ struct FocusPage: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Focus", subtitle: "Dim everything except the window you're working in.")
             FeatureCard(title: "Focus on front window", symbol: "macwindow.on.rectangle",
                         subtitle: "Follows the frontmost window as you switch apps. No permission needed.",
@@ -138,7 +138,7 @@ struct RecorderPage: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Recorder & camera", subtitle: "Record the screen with every effect, and add your face in a bubble.")
             FeatureCard(title: "Screen recording", symbol: "record.circle",
                         subtitle: "Records the screen under the pointer to Movies › Mickey, effects and annotations included.") {
@@ -194,7 +194,7 @@ struct CaptionsPage: View {
     private static let languages: [String] = ["", "en-US", "en-GB", "fr-FR", "de-DE", "es-ES", "it-IT", "pt-BR", "nl-NL", "ja-JP", "zh-CN"]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Design.Space.l) {
             PageHeader(title: "Captions", subtitle: "Live subtitles of what you say, for talks and recordings.")
             FeatureCard(title: "Live captions", symbol: "captions.bubble",
                         subtitle: "Recognition runs on your Mac when the language supports it.",

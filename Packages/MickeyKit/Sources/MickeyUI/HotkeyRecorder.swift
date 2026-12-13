@@ -17,7 +17,7 @@ struct HotkeyRecorder: View {
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
-            HStack(spacing: 4) {
+            HStack(spacing: Design.Space.xs) {
                 Button { recording ? stop() : start() } label: {
                     Text(recording ? tr("Press shortcut…") : (combo.map(KeyboardLayout.displayString) ?? tr("Record shortcut")))
                         .frame(minWidth: 130)

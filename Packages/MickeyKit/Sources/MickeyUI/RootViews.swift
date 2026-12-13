@@ -13,7 +13,7 @@ public struct SettingsRootView: View {
             Divider()
             VStack(spacing: 0) {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: Design.Space.m) {
                         StudioMessage(model: model)
                         page
                     }
@@ -51,7 +51,7 @@ public struct SettingsRootView: View {
                     }
                         .padding(.horizontal, 8).padding(.vertical, 4)
                         .background(model.selectedSection == section ? Color.primary.opacity(0.1) : .clear,
-                                    in: RoundedRectangle(cornerRadius: 8))
+                                    in: RoundedRectangle(cornerRadius: Design.Radius.row))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -129,7 +129,7 @@ public struct StatusPopoverView: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                HStack(spacing: 8) {
+                HStack(spacing: Design.Space.s) {
                     IconTile(symbol: "cursorarrow.rays", tint: Color(rgb: 0xFF6022), size: 24)
                     Text("Mickey").font(.headline)
                 }
@@ -207,7 +207,7 @@ public struct OnboardingView: View {
     ]
 
     public var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Design.Space.xl) {
             let s = steps[step]
             Image(systemName: s.0).font(.system(size: 56)).foregroundStyle(.tint).frame(height: 70)
                 .accessibilityHidden(true)
@@ -277,7 +277,7 @@ extension StatusPopoverView {
                 Spacer()
                 presets.fixedSize()
             }
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Design.Space.s) {
                 HStack { record.fixedSize(); if model.isRecording { pause.fixedSize() }; Spacer() }
                 HStack { Spacer(); presets.fixedSize() }
             }
