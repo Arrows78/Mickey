@@ -16,6 +16,7 @@
 "Add Control, Option or Command." = "Add Control, Option or Command.";
 "Adds a thin black or white edge so the ring stays visible on any background." = "Adds a thin black or white edge so the ring stays visible on any background.";
 "All settings, including shortcuts, return to their defaults." = "All settings, including shortcuts, return to their defaults.";
+"Allow URL commands" = "Allow URL commands";
 "Allow…" = "Allow…";
 "Already used by %@." = "Already used by %@.";
 "Already used by macOS (System Settings › Keyboard › Keyboard shortcuts)." = "Already used by macOS (System Settings › Keyboard › Keyboard shortcuts).";
@@ -85,10 +86,12 @@
 "Contrast outline" = "Contrast outline";
 "Copied" = "Copied";
 "Copy" = "Copy";
+"Copy MCP configuration" = "Copy MCP configuration";
 "Copy a summary of your setup (version, macOS, permissions, settings) to paste into a bug report. It contains no personal data." = "Copy a summary of your setup (version, macOS, permissions, settings) to paste into a bug report. It contains no personal data.";
 "Copy as image" = "Copy as image";
 "Copy as image (⌘C)" = "Copy as image (⌘C)";
 "Copy diagnostics" = "Copy diagnostics";
+"Copy the JSON that adds Mickey to an MCP client such as Claude Desktop" = "Copy the JSON that adds Mickey to an MCP client such as Claude Desktop";
 "Corner" = "Corner";
 "Corner radius" = "Corner radius";
 "Countdown" = "Countdown";
@@ -122,6 +125,7 @@
 "Draw arrows, shapes and freehand notes on top of everything." = "Draw arrows, shapes and freehand notes on top of everything.";
 "Drawing on screen" = "Drawing on screen";
 "Draws a ring around the pointer. Choose size, thickness, color, glow and pulse animation." = "Draws a ring around the pointer. Choose size, thickness, color, glow and pulse animation.";
+"Drive Mickey from Shortcuts, scripts or AI agents with mickey:// links." = "Drive Mickey from Shortcuts, scripts or AI agents with mickey:// links.";
 "Each annotation disappears after a delay." = "Each annotation disappears after a delay.";
 "Each permission is only asked for when a tool that needs it is switched on." = "Each permission is only asked for when a tool that needs it is switched on.";
 "Edit" = "Edit";
@@ -139,6 +143,7 @@
 "Every action gets its ⌃⌥⌘ default back; your custom shortcuts are replaced." = "Every action gets its ⌃⌥⌘ default back; your custom shortcuts are replaced.";
 "Every action has a default shortcut: ⌃⌥⌘ plus a letter (M Mickey, S spotlight, R ring, T trail, C click feedback, K click sounds, F flash click, L locate, D draw, Y keystrokes, Z live zoom, O loupe, W focus, E camera, A captions, V record, P pause). Letters follow your keyboard layout. Change one by clicking its field; ↺ or Reset to defaults restores them, Clear all removes them." = "Every action has a default shortcut: ⌃⌥⌘ plus a letter (M Mickey, S spotlight, R ring, T trail, C click feedback, K click sounds, F flash click, L locate, D draw, Y keystrokes, Z live zoom, O loupe, W focus, E camera, A captions, V record, P pause). Letters follow your keyboard layout. Change one by clicking its field; ↺ or Reset to defaults restores them, Clear all removes them.";
 "Every key is shown, including passwords you type. Turn Shortcuts only back on when you're done." = "Every key is shown, including passwords you type. Turn Shortcuts only back on when you're done.";
+"Example: run open mickey://toggle-ring in Terminal. The full list is in the README." = "Example: run open mickey://toggle-ring in Terminal. The full list is in the README.";
 "Export Mickey settings" = "Export Mickey settings";
 "Export and import" = "Export and import";
 "Export settings…" = "Export settings…";
@@ -202,6 +207,7 @@
 "Line" = "Line";
 "Line width" = "Line width";
 "Lines" = "Lines";
+"Links such as mickey://toggle-ring, mickey://preset?name=presentation or mickey://start-recording drive Mickey from Shortcuts, scripts or an MCP client. Turn them off in General › URL commands." = "Links such as mickey://toggle-ring, mickey://preset?name=presentation or mickey://start-recording drive Mickey from Shortcuts, scripts or an MCP client. Turn them off in General › URL commands.";
 "Live captions" = "Live captions";
 "Live preview" = "Live preview";
 "Live subtitles from the microphone" = "Live subtitles from the microphone";
@@ -466,6 +472,9 @@
 "Turn on spotlight or Ring to see them here." = "Turn on spotlight or Ring to see them here.";
 "Tutorial video" = "Tutorial video";
 "Type…" = "Type…";
+"URL commands" = "URL commands";
+"URL commands and AI agents" = "URL commands and AI agents";
+"URL commands are turned off: allow them in Settings › General › URL commands." = "URL commands are turned off: allow them in Settings › General › URL commands.";
 "Undo" = "Undo";
 "Undo (⌘Z)" = "Undo (⌘Z)";
 "Update rate" = "Update rate";
@@ -503,6 +512,7 @@
 "macOS could not remove Mickey from your login items. You can remove it in System Settings › General › Login Items." = "macOS could not remove Mickey from your login items. You can remove it in System Settings › General › Login Items.";
 "macOS is not showing the Mickey icon: the menu bar may be full, hidden behind the camera notch, or managed by another app. Turn on Show in Dock for a second way in." = "macOS is not showing the Mickey icon: the menu bar may be full, hidden behind the camera notch, or managed by another app. Turn on Show in Dock for a second way in.";
 "macOS refused this shortcut. Pick another one." = "macOS refused this shortcut. Pick another one.";
+"mickey:// links and the MCP server can toggle effects, apply presets and control the recording. Turn off to ignore them." = "mickey:// links and the MCP server can toggle effects, apply presets and control the recording. Turn off to ignore them.";
 "minimize all" = "minimize all";
 "move item" = "move item";
 "new private window, new folder" = "new private window, new folder";

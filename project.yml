@@ -29,6 +29,9 @@ targets:
         CFBundleShortVersionString: "0.5.1"
         CFBundleVersion: "9"
         LSUIElement: true
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.labs.mickey
+            CFBundleURLSchemes: [mickey]
         CFBundleLocalizations: [en, fr]
         LSMinimumSystemVersion: "14.0"
         LSApplicationCategoryType: public.app-category.productivity

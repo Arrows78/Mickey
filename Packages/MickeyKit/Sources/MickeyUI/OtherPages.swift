@@ -106,6 +106,12 @@ struct HotkeysPage: View {
 struct GeneralPage: View {
     @Bindable var model: AppModel
 
+    private func copyMCPConfiguration() {
+        let executable = Bundle.main.executablePath ?? "/Applications/Mickey.app/Contents/MacOS/Mickey"
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(MCPServer.configuration(executable: executable), forType: .string)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             PageHeader(title: "General", subtitle: "Startup, appearance, menu bar, presets and performance.")
@@ -150,6 +156,18 @@ struct GeneralPage: View {
             }
             PresetsCard(model: model)
             AutoModeCard(model: model)
+            FeatureCard(title: "URL commands", symbol: "link",
+                        subtitle: "Drive Mickey from Shortcuts, scripts or AI agents with mickey:// links.") {
+                ToggleRow(title: "Allow URL commands",
+                          detail: "mickey:// links and the MCP server can toggle effects, apply presets and control the recording. Turn off to ignore them.",
+                          isOn: model.binding(\.general.urlCommandsEnabled))
+                NoteView(text: "Example: run open mickey://toggle-ring in Terminal. The full list is in the README.")
+                HStack {
+                    Button("Copy MCP configuration") { copyMCPConfiguration() }
+                        .help("Copy the JSON that adds Mickey to an MCP client such as Claude Desktop")
+                    Spacer()
+                }
+            }
             FeatureCard(title: "Performance", symbol: "speedometer") {
                 SliderRow(title: "Update rate", value: model.binding(\.general.updateRateHz), range: GeneralSettings.updateRateRange,
                           step: 10, format: { "\(Int($0)) fps" })

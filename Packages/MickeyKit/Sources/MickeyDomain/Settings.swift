@@ -126,6 +126,8 @@ public struct GeneralSettings: Codable, Equatable, Sendable {
     public var updateRateHz = 60.0
     public var hasCompletedOnboarding = false
     public var menuBarItems: Set<MenuBarItem> = Set(MenuBarItem.allCases)
+    /// Lets `mickey://` links (Shortcuts, scripts) and the MCP server drive the app.
+    public var urlCommandsEnabled = true
     public init() {}
 
     public static let updateRateRange = 30.0...120.0

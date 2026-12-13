@@ -305,4 +305,11 @@ struct AppearanceSettingTests {
         let s = SettingsCodec.decode(Data(json.utf8))
         #expect(s.general.appearance == .system && s.general.showInDock)
     }
+
+    @Test func settingsSavedBeforeURLCommandsKeepThemOn() {
+        let json = #"{"schemaVersion": 5, "general": {"showInDock": true}}"#
+        #expect(SettingsCodec.decode(Data(json.utf8)).general.urlCommandsEnabled)
+        let off = #"{"schemaVersion": 5, "general": {"urlCommandsEnabled": false}}"#
+        #expect(!SettingsCodec.decode(Data(off.utf8)).general.urlCommandsEnabled)
+    }
 }

@@ -539,3 +539,13 @@
 "Shortcuts" = "Raccourcis";
 "Startup, appearance, menu bar, presets and performance." = "Démarrage, apparence, barre des menus, préréglages et performances.";
 "No microphone was found." = "Aucun microphone n’a été trouvé.";
+"Allow URL commands" = "Autoriser les commandes par URL";
+"Copy MCP configuration" = "Copier la configuration MCP";
+"Copy the JSON that adds Mickey to an MCP client such as Claude Desktop" = "Copier le JSON qui ajoute Mickey à un client MCP comme Claude Desktop";
+"Drive Mickey from Shortcuts, scripts or AI agents with mickey:// links." = "Pilotez Mickey depuis Raccourcis, des scripts ou des agents IA avec des liens mickey://.";
+"Example: run open mickey://toggle-ring in Terminal. The full list is in the README." = "Exemple : lancez open mickey://toggle-ring dans le Terminal. La liste complète est dans le README.";
+"Links such as mickey://toggle-ring, mickey://preset?name=presentation or mickey://start-recording drive Mickey from Shortcuts, scripts or an MCP client. Turn them off in General › URL commands." = "Des liens comme mickey://toggle-ring, mickey://preset?name=presentation ou mickey://start-recording pilotent Mickey depuis Raccourcis, des scripts ou un client MCP. Désactivez-les dans Général › Commandes par URL.";
+"URL commands" = "Commandes par URL";
+"URL commands and AI agents" = "Commandes par URL et agents IA";
+"URL commands are turned off: allow them in Settings › General › URL commands." = "Les commandes par URL sont désactivées : autorisez-les dans Réglages › Général › Commandes par URL.";
+"mickey:// links and the MCP server can toggle effects, apply presets and control the recording. Turn off to ignore them." = "Les liens mickey:// et le serveur MCP peuvent activer ou désactiver des effets, appliquer des préréglages et piloter l’enregistrement. Désactivez pour les ignorer.";

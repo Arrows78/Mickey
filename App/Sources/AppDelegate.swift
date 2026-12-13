@@ -1,4 +1,5 @@
 import AppKit
+import OSLog
 import MickeyAnnotations
 import MickeyDomain
 import MickeyEffects
@@ -26,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let studio = StudioCoordinator()
     private let appWatcher = AppWatcher()
     private var autoMode = AutoModeSession()
+    private static let log = Logger(subsystem: "dev.labs.mickey", category: "url")
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let launchedAsLoginItem = Self.isLaunchingAsLoginItem()
@@ -90,6 +92,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         showSettings(nil)
         return true
+    }
+
+    /// `mickey://` links from Shortcuts, scripts or the MCP server.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        urls.forEach(run(url:))
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
@@ -234,6 +241,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             togglePauseRecording()
         default:
             model.perform(action)
+        }
+    }
+
+    /// Runs a `mickey://` command through the same handlers as the hotkeys and the popover.
+    private func run(url: URL) {
+        guard let command = URLCommand.parse(url) else {
+            Self.log.notice("Ignored an unknown URL command")
+            return
+        }
+        guard model.settings.general.urlCommandsEnabled else {
+            model.studioMessage = tr("URL commands are turned off: allow them in Settings › General › URL commands.")
+            return
+        }
+        switch command {
+        case .hotkey(let action): handle(action)
+        case .startRecording: if !studio.isRecording { toggleRecording() }
+        case .stopRecording: if studio.isRecording { toggleRecording() }
+        case .pauseRecording: if model.isRecording && !model.isRecordingPaused { togglePauseRecording() }
+        case .resumeRecording: if model.isRecordingPaused { togglePauseRecording() }
+        case .applyPreset(let preset): model.apply(preset)
+        case .openSettings(let section): showSettings(section)
         }
     }
 
