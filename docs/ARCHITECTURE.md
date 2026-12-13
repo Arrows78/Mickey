@@ -76,7 +76,7 @@ Entitlements: app sandbox, user-selected read-write files (the settings export i
 
 ## 7. Assets
 
-The app icon (`scripts/make_app_icon.swift`) and the click sound (`scripts/make_click_sound.py`) are generated from code. Trail shapes, locator pointer and effects are drawn with paths.
+The app icon (`scripts/make_icon.swift`) and the click sound (`scripts/make_click_sound.py`) are generated from code. Trail shapes, locator pointer and effects are drawn with paths.
 
 ## 8. Tests
 
@@ -89,7 +89,7 @@ The app icon (`scripts/make_app_icon.swift`) and the click sound (`scripts/make_
 | Annotations | image rendering of a drawing (cropped, transparent, nothing outside the canvas) |
 | UI logic | popover rendered to an image (`ImageRenderer`; set `MICKEY_SNAPSHOT_DIR` to save the pictures), menu bar groups, model-level settings export and import (stubbed file panels), hotkey conflicts and key-equivalent parsing |
 
-`./scripts/ci.sh` runs the tests, the localization check (`scripts/l10n.py`), regenerates the project and builds the app.
+`./scripts/ci.sh` runs the tests, the localization check (`scripts/check_l10n.py`), regenerates the project and builds the app.
 
 ## 9. Release and distribution
 

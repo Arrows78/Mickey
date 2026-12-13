@@ -191,9 +191,9 @@ Or build and install into `/Applications` in one go (quits the running copy and 
 | --- | --- |
 | `./scripts/ci.sh` | Runs the package tests, the localization check, regenerates the project and builds the app: the checks to run before a commit. |
 | `swift test --package-path Packages/MickeyKit` | Runs the unit tests only. |
-| `swift scripts/make_app_icon.swift` | Redraws the app icon set from code. |
+| `swift scripts/make_icon.swift` | Redraws the app icon set from code. |
 | `python3 scripts/make_click_sound.py` | Synthesises the default click sound (`App/Resources/click.wav`). |
-| `python3 scripts/l10n.py sync` / `check` | Regenerates the English reference table / verifies every language ([`docs/LOCALIZATION.md`](docs/LOCALIZATION.md)). |
+| `python3 scripts/check_l10n.py sync` / `check` | Regenerates the English reference table / verifies every language ([`docs/LOCALIZATION.md`](docs/LOCALIZATION.md)). |
 | `./install.sh` | Builds, installs into `/Applications` and relaunches. Re-signs the copy with the *Mickey Local Signing* identity when it exists. |
 | `scripts/run_dev.sh` | Builds and launches an isolated copy (own bundle identifier, settings and permissions), so testing never touches the installed app's data. |
 | `python3 scripts/release.py prepare` | Next version, version bump and changelog from the commit messages. |

@@ -46,7 +46,7 @@ jobs:
         run: swift test --package-path Packages/MickeyKit
 
       - name: Check localization
-        run: python3 -B scripts/l10n.py check
+        run: python3 -B scripts/check_l10n.py check
 
       - name: Check release files
         run: |

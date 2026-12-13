@@ -1,5 +1,5 @@
 // Draws the Mickey app icon from scratch and writes App/Resources/Assets.xcassets/AppIcon.appiconset.
-// Usage: swift scripts/make_app_icon.swift [output-appiconset-dir]
+// Usage: swift scripts/make_icon.swift [output-appiconset-dir]
 import AppKit
 
 let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "App/Resources/Assets.xcassets/AppIcon.appiconset"

@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 swift test --package-path Packages/MickeyKit
-python3 -B scripts/l10n.py check
+python3 -B scripts/check_l10n.py check
 python3 -B -m unittest discover -s scripts/tests -q
 python3 -B scripts/release.py check
 xcodegen generate --quiet

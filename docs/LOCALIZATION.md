@@ -25,8 +25,8 @@ Mickey is available in English (reference) and French. Adding a language needs n
 ## Everyday work
 
 ```sh
-python3 scripts/l10n.py sync    # after adding or editing English text: regenerates en.lproj
-python3 scripts/l10n.py check   # what CI runs: lists missing, obsolete or inconsistent translations
+python3 scripts/check_l10n.py sync    # after adding or editing English text: regenerates en.lproj
+python3 scripts/check_l10n.py check   # what CI runs: lists missing, obsolete or inconsistent translations
 ```
 
 Editing an English text changes its key: `check` then reports the old key as unknown and the new one as missing in
@@ -36,5 +36,5 @@ every language, which is the list of translations to update.
 
 1. Create `App/Resources/<lang>.lproj/` (e.g. `es.lproj`) with `Localizable.strings` and `InfoPlist.strings`.
 2. Add the code to `CFBundleLocalizations` in `project.yml`.
-3. Run `python3 scripts/l10n.py check` and fill in what it lists. Keep the placeholders (`%@`, `%lld`) of each key.
+3. Run `python3 scripts/check_l10n.py check` and fill in what it lists. Keep the placeholders (`%@`, `%lld`) of each key.
 4. Run `sh scripts/ci.sh`.
