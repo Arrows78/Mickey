@@ -26,8 +26,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Mickey
-        CFBundleShortVersionString: "0.5.1"
-        CFBundleVersion: "9"
+        CFBundleShortVersionString: "0.6.0"
+        CFBundleVersion: "10"
         LSUIElement: true
         CFBundleURLTypes:
           - CFBundleURLName: dev.labs.mickey

@@ -4,6 +4,17 @@ All notable changes to Mickey are listed here, newest first. The file is generat
 from the commit messages (Conventional Commits) and the `v*` tags: do not edit it by hand. See
 `docs/RELEASING.md`. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.6.0] - 2026-12-13
+
+### Added
+
+- **automation**: Mickey:// URL scheme and an MCP server relaying to the running app
+
+### Changed
+
+- **scripts**: Rename l10n.py to check_l10n.py and make_app_icon.swift to make_icon.swift
+- **ui**: Add a Design enum for spacing, radii and type, replacing repeated magic numbers
+
 ## [0.5.1] - 2026-11-11
 
 ### Fixed
@@ -100,6 +111,7 @@ from the commit messages (Conventional Commits) and the `v*` tags: do not edit i
 
 - Initial release.
 
+[0.6.0]: https://github.com/Arrows78/Mickey/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/Arrows78/Mickey/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/Arrows78/Mickey/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/Arrows78/Mickey/compare/v0.4.0...v0.4.1
