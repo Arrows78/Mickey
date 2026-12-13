@@ -20,6 +20,9 @@ cask "mickey" do
   zap trash: [
     "~/Library/Containers/dev.labs.mickey",
     "~/Library/Preferences/dev.labs.mickey.plist",
+    # Former bundle identifier (installs before the move to dev.labs.mickey).
+    "~/Library/Containers/dev.local.mickey",
+    "~/Library/Preferences/dev.local.mickey.plist",
   ]
 
   caveats <<~EOS
