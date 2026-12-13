@@ -236,7 +236,7 @@ final class CameraBubble {
     private var session: AVCaptureSession?
     private var preview: AVCaptureVideoPreviewLayer?
     private var settings = CameraSettings()
-    private let sessionQueue = DispatchQueue(label: "dev.local.mickey.camera")
+    private let sessionQueue = DispatchQueue(label: "dev.labs.mickey.camera")
 
     init() {
         panel.isMovableByWindowBackground = true

@@ -112,7 +112,7 @@ public final class InputMonitor {
     }
 
     private var lastLogged: (UInt64, Bool) = (0, false)
-    private static let log = Logger(subsystem: "dev.local.mickey", category: "input")
+    private static let log = Logger(subsystem: "dev.labs.mickey", category: "input")
 
     /// Records modifier transitions with each raw source, to diagnose trigger keys on a given Mac.
     private func logIfChanged(flags: UInt64, other: Bool) {

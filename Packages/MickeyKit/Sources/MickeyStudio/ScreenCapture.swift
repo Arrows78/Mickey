@@ -82,7 +82,7 @@ final class ScreenFrameSource: NSObject, SCStreamOutput, SCStreamDelegate {
     private var starting = false
     /// Bumped by `stop()`, so a capture still starting knows it is no longer wanted.
     private var generation = 0
-    private let queue = DispatchQueue(label: "dev.local.mickey.magnifier-frames")
+    private let queue = DispatchQueue(label: "dev.labs.mickey.magnifier-frames")
 
     /// Starts (or switches) capture to `screen`. Does nothing if that screen is already captured.
     func capture(_ screen: NSScreen) {

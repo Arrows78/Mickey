@@ -42,7 +42,7 @@ final class StatusItemController: NSObject {
         return !onScreen || !window.occlusionState.contains(.visible)
     }
 
-    private static let log = Logger(subsystem: "dev.local.mickey", category: "menubar")
+    private static let log = Logger(subsystem: "dev.labs.mickey", category: "menubar")
 
     var toolTip: String? {
         get { item.button?.toolTip }

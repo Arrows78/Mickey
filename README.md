@@ -180,7 +180,7 @@ Or build and install into `/Applications` in one go (quits the running copy and 
 > Launch at login and the permission prompts behave best when Mickey runs from `/Applications`.
 
 > [!NOTE]
-> Builds are signed ad hoc for local use, with the bundle identifier `dev.local.mickey`. Set your own team and identifier in `project.yml` to distribute the app.
+> Builds are signed ad hoc for local use, with the bundle identifier `dev.labs.mickey`. Set your own team and identifier in `project.yml` to distribute the app.
 
 ## 🛠️ Scripts
 
@@ -242,7 +242,7 @@ Mickey/
 | Review prompt counters | `UserDefaults` key `mickey.review.v1` |
 | Recordings | `~/Movies/Mickey/Mickey Recording <date> at <time>.mov` |
 | Exported settings | A JSON file you choose, from Settings › Backup |
-| Diagnostics | Unified log, subsystem `dev.local.mickey` |
+| Diagnostics | Unified log, subsystem `dev.labs.mickey` |
 
 Unknown or invalid values fall back to their default one field at a time, so a damaged entry never resets everything. Migrations add new hotkeys and menu-bar toggles without overriding your choices.
 
@@ -254,7 +254,7 @@ Unknown or invalid values fall back to their default one field at a time, so a d
 - **Reporting a bug.** **About › Copy Diagnostics** copies the version, macOS version, permission states and settings, with no personal data. Modifier and menu-bar diagnostics can be read with:
 
 ```bash
-/usr/bin/log show --last 5m --predicate 'subsystem == "dev.local.mickey"'
+/usr/bin/log show --last 5m --predicate 'subsystem == "dev.labs.mickey"'
 ```
 
 ## 🗺️ Roadmap

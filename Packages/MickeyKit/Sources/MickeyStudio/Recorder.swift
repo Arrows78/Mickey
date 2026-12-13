@@ -133,7 +133,7 @@ final class ScreenRecorder: NSObject, SCStreamOutput, SCStreamDelegate {
     private var stream: SCStream?
     private var url: URL?
     private let box = SinkBox()
-    private let queue = DispatchQueue(label: "dev.local.mickey.recorder")
+    private let queue = DispatchQueue(label: "dev.labs.mickey.recorder")
     /// Capture is being set up: a stop request waits for it instead of being lost.
     private var starting = false
     private var stopRequested = false

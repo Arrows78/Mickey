@@ -43,4 +43,4 @@ Screen changes are observed with `NSApplication.didChangeScreenParametersNotific
 | Capture or recording stopped by the system | Message; partial recordings are finished when possible |
 | Menu-bar icon hidden by macOS | Warning in General suggesting Show in Dock |
 
-Diagnostics are logged under the subsystem `dev.local.mickey` (categories `input` and `menubar`).
+Diagnostics are logged under the subsystem `dev.labs.mickey` (categories `input` and `menubar`).

@@ -1,6 +1,6 @@
 name: Mickey
 options:
-  bundleIdPrefix: dev.local
+  bundleIdPrefix: dev.labs
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -47,7 +47,7 @@ targets:
         com.apple.security.device.audio-input: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.local.mickey
+        PRODUCT_BUNDLE_IDENTIFIER: dev.labs.mickey
         PRODUCT_NAME: Mickey
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         ENABLE_HARDENED_RUNTIME: YES

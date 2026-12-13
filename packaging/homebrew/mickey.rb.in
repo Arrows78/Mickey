@@ -18,8 +18,8 @@ cask "mickey" do
 
   # Recordings in ~/Movies/Mickey are the user's files: they are never removed.
   zap trash: [
-    "~/Library/Containers/dev.local.mickey",
-    "~/Library/Preferences/dev.local.mickey.plist",
+    "~/Library/Containers/dev.labs.mickey",
+    "~/Library/Preferences/dev.labs.mickey.plist",
   ]
 
   caveats <<~EOS
