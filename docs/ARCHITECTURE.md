@@ -114,3 +114,7 @@ The app icon (`scripts/make_icon.swift`) and the click sound (`scripts/make_clic
 - While drawing, a tool shortcut is the character typed (right on every Latin layout: the key marked A is the arrow, wherever it is). When the character is not a Latin letter, `ShortcutKey` falls back to the key's place on a US keyboard.
 - `RealKeyboardLayoutTests` reads the layouts macOS ships (US, French, Belgian, German, Spanish, Dvorak, Russian, Greek, Arabic…) without switching anything, and checks that every default lands on the key printing its letter, that no two defaults share a key, and that every drawing tool is reachable.
 
+## URL scheme and MCP
+
+- `URLCommand` (`MickeyDomain`) parses a `mickey://` URL into a command (a hotkey action, recording control, a preset, a settings page); it is pure and unit-tested. `AppDelegate.application(_:open:)` runs the command through the same `handle(_:)` as the hotkeys, unless `general.urlCommandsEnabled` is off. `CFBundleURLTypes` is declared in `project.yml`.
+- `MCPServer` (`MickeyDomain`) is the pure JSON-RPC handler of the MCP tools, each mapped to a `URLCommand`. `Mickey --mcp` (`App/Sources/MCPStdio.swift`, checked in `main.swift` before any UI) reads requests on stdin and relays each command to the running instance by opening its URL with `NSWorkspace` for that app. No network entitlement and no extra sandbox exception are needed; the relay is fire-and-forget, so no state is read back.

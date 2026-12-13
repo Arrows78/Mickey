@@ -76,7 +76,7 @@ One row per action with a recorder, a conflict line when relevant and a restore-
 
 #### General
 
-Launch at login (with approval and failure states); show in menu bar; show in Dock; hidden-icon warning; theme (System, Light or Dark, System by default); menu-bar contents (one checkbox per toggle, all on); presets; automatic mode (off) with its preset and an optional preset for each watched app; update rate 60 Hz (30–120).
+Launch at login (with approval and failure states); show in menu bar; show in Dock; hidden-icon warning; theme (System, Light or Dark, System by default); menu-bar contents (one checkbox per toggle, all on); presets; automatic mode (off) with its preset and an optional preset for each watched app; URL commands (on); update rate 60 Hz (30–120).
 
 #### Backup
 
@@ -200,6 +200,10 @@ Asked at most once per session, when Mickey has been launched at least 5 times w
 - Reduce Motion: click effects, the locator, the ring pulse, particle drift, the focus glide, HUD transitions, the onboarding and the settings cards fade in place instead of scaling or moving.
 - VoiceOver: sliders, pickers, color wells and the annotation toolbar are named; selected tools, colors and sidebar pages are announced as selected.
 - Languages: English and French, following the macOS language; English is the fallback. Adding one is described in [`LOCALIZATION.md`](LOCALIZATION.md).
+
+### 4.13 URL scheme and MCP
+
+`mickey://<command>` runs a hotkey action (`toggle-mickey`, `toggle-spotlight`, `toggle-ring`, `toggle-trail`, `toggle-click-feedback`, `toggle-click-sounds`, `flash-click`, `toggle-shake-locate`, `toggle-drawing`, `toggle-keystrokes`, `toggle-zoom`, `toggle-loupe`, `toggle-focus`, `toggle-camera`, `toggle-captions`), controls the recording (`start-recording`, `stop-recording`, `pause-recording`, `resume-recording`, each a no-op when it does not apply), applies a preset (`preset?name=presentation|tutorial|discreet`) or shows Settings (`open?page=settings`, or a settings page name). Invalid links are ignored. General › URL commands (on by default) turns the scheme off; a link then only shows a message. `Mickey --mcp` exposes the same commands as MCP tools over stdio and relays them to the running instance; it follows the same setting. See [`FEATURES.md`](FEATURES.md#url-scheme).
 
 ## 5. Edge cases
 

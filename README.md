@@ -26,6 +26,8 @@
 
 ## ✨ Features
 
+The highlights below; the full list is in [`docs/FEATURES.md`](docs/FEATURES.md).
+
 ### 🎯 Cursor effects
 
 - **Spotlight**: dims the screen except a circle or a horizontal or vertical band around the pointer; always on, only while a modifier is held, or until the pointer moves.
@@ -64,6 +66,7 @@
 - Launch at login, menu bar and/or Dock icon, adjustable update rate, searchable help, first-launch onboarding.
 - **Languages**: English and French, following macOS ([`docs/LOCALIZATION.md`](docs/LOCALIZATION.md)). **Accessibility**: honors *Reduce Motion*, VoiceOver labels.
 - **Backup**: export your settings to a JSON file and import them on another Mac.
+- **URL scheme and MCP**: drive Mickey from Shortcuts, scripts or AI apps ([below](#-url-scheme)).
 
 ## ⌨️ Default shortcuts
 
@@ -83,6 +86,27 @@ Every action defaults to **⌃⌥⌘** plus a letter, a combination macOS and mo
 
 Letters follow your keyboard layout: on AZERTY, `⌃⌥⌘A` is the key marked A. On layouts without Latin letters (Russian, Greek, Arabic…) the defaults sit on the US key positions, and the drawing shortcuts (F, A, R…, ⌘Z, ⌘C) answer to those positions too. All of them can be changed or cleared in **Settings › Shortcuts**.
 
+## 🔗 URL scheme
+
+`mickey://` followed by one of: `toggle-mickey`, `toggle-spotlight`, `toggle-ring`, `toggle-trail`, `toggle-click-feedback`, `toggle-click-sounds`, `flash-click`, `toggle-shake-locate`, `toggle-drawing`, `toggle-keystrokes`, `toggle-zoom`, `toggle-loupe`, `toggle-focus`, `toggle-camera`, `toggle-captions`, `start-recording`, `stop-recording`, `pause-recording`, `resume-recording`.
+
+Two commands take a parameter: `preset?name=presentation|tutorial|discreet` and `open?page=settings` (or a page such as `hotkeys`). They run the same actions as the shortcuts, and can be switched off in **Settings › General › URL commands** (on by default).
+
+```bash
+open "mickey://toggle-ring"
+open "mickey://preset?name=tutorial"
+```
+
+In Shortcuts, use the **Open URLs** action. The full table is in [`docs/FEATURES.md`](docs/FEATURES.md#url-scheme).
+
+### MCP server for AI apps
+
+`Mickey --mcp` serves the same commands to AI apps over [MCP](https://modelcontextprotocol.io) on stdio (tools `toggle`, `flash_click`, `recording`, `apply_preset`, `open_settings`). It forwards each call to the running Mickey as a URL command, so it needs no network access, and the URL commands setting governs it too. **Settings › General › URL commands › Copy MCP configuration** copies the JSON to paste into your client:
+
+```json
+{ "mcpServers": { "mickey": { "command": "/Applications/Mickey.app/Contents/MacOS/Mickey", "args": ["--mcp"] } } }
+```
+
 ## 🔐 Permissions
 
 Cursor effects, annotations and Focus need **no permission**: the pointer and modifier keys are read by polling, and clicks through global mouse monitors. The presenter tools ask only for what they use, and each settings page shows the permission state with a button to grant it.
@@ -94,7 +118,13 @@ Cursor effects, annotations and Focus need **no permission**: the pointer and mo
 | Camera | Camera bubble | Show the webcam. |
 | Microphone, Speech Recognition | Captions | Hear and transcribe your voice. |
 
-The app is sandboxed with only these entitlements: user-selected files and app-scoped bookmarks (custom click sound, settings export and import), Movies folder (recordings), camera and audio input. It has **no network entitlement**.
+The app is sandboxed with only these entitlements: user-selected files and app-scoped bookmarks (custom click sound, settings export and import), Movies folder (recordings), camera and audio input. It has **no network entitlement** (see [What leaves your Mac](#-what-leaves-your-mac)).
+
+## 🔒 What leaves your Mac
+
+Nothing. Mickey is sandboxed **without a network entitlement**, so it cannot open a connection even if it wanted to: no account, no analytics, no crash reporting, no tracking. Settings stay in your user defaults, recordings in `~/Movies/Mickey`, and settings exports in the file you choose. Captions are recognised on your Mac when the language supports it.
+
+The same choice means Mickey does **not check for updates**: update with `brew upgrade --cask mickey` or download the latest release. The Homebrew cask and this repository are the only places a new version appears.
 
 ## 🧱 Technology stack
 
@@ -106,6 +136,7 @@ The app is sandboxed with only these entitlements: user-selected files and app-s
 | Input | `CGEventSource` polling, `NSEvent` global monitors, Carbon hotkeys, listen-only `CGEventTap` |
 | Capture and media | ScreenCaptureKit, AVFoundation (`AVAssetWriter`, `AVCaptureSession`), Speech |
 | System | ServiceManagement (login item), StoreKit (review prompt), unified logging |
+| Automation | `mickey://` URL scheme, MCP server on stdio |
 | Persistence | Versioned JSON document in `UserDefaults` with field-level recovery and migrations |
 | Project | Swift Package (`MickeyKit`) + XcodeGen-generated app target |
 | Testing | Swift Testing |
@@ -129,9 +160,10 @@ flowchart LR
 - **Single source of truth**: every change, whether it comes from a settings page, the popover or a hotkey, goes through `AppModel`, which applies the cross-field rules (master auto-enable, mutually exclusive spotlight triggers, menu bar or Dock always reachable) and saves with a short debounce.
 - **Pure domain**: `MickeyDomain` holds the models, rules and algorithms (shake detection, trail buffer, tap and hold recognisers, zoom geometry, keystroke formatting…) without AppKit, so it is unit-tested directly.
 - **Thin system adapters**: `MickeySystem` wraps input, hotkeys, login item, sound, permissions and window-server queries; `MickeyEffects`, `MickeyAnnotations` and `MickeyStudio` render; the app target only wires everything together.
+- **URL commands**: `mickey://` links and the MCP relay (`Mickey --mcp`) are parsed by the pure `URLCommand` and run through the same handler as the hotkeys.
 - **Window levels** sit just below the cursor so effects stay above menus, the Dock and full-screen apps: focus, zoom, effects, drawing, then toolbars and HUDs. Zoom and loupe capture the screen without Mickey's own windows; the recorder keeps them, so effects appear in recordings.
 
-More detail in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md), [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) and [`docs/PRODUCT_SPEC.md`](docs/PRODUCT_SPEC.md).
+More detail in [`docs/FEATURES.md`](docs/FEATURES.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md), [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) and [`docs/PRODUCT_SPEC.md`](docs/PRODUCT_SPEC.md).
 
 ## 🚀 Installation
 
@@ -229,7 +261,7 @@ Mickey/
 ├── install.sh                   # Builds, installs into /Applications, relaunches
 ├── packaging/homebrew/          # Cask template of the Homebrew tap
 ├── scripts/                     # CI, localization, release and asset tools
-└── docs/                        # Product spec, architecture, data model, system API map, localization, release notes
+└── docs/                        # Features, product spec, architecture, data model, system API map, localization, release notes
 ```
 
 </details>
